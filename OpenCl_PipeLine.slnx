@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="OpenCl_PipeLine.vcxproj" />
+  <Project Path="OpenCl_PipeLine.vcxproj" Id="29ec14bd-f012-49f2-930a-0943dc143cac" />
 </Solution>

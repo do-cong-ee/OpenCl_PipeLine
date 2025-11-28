@@ -185,7 +185,7 @@ double integral_opencl_overlap(const int N) {
     cl_command_queue_properties props[] = { CL_QUEUE_PROPERTIES, CL_QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE, 0 };
     cl_command_queue queue = clCreateCommandQueueWithProperties(context, device, props, &err);
     CHECK_ERROR(err);
-
+    //cl_command_queue myqueue = clCreateCommandQueueWithProperties(ctx, device, 0, &ciErrNum); CHECK_ERROR(ciErrNum);
     // 커널 가져오기 
     size_t kernel_source_size;
     char* kernel_source = get_source_code("kernel.cl", &kernel_source_size);
@@ -233,7 +233,7 @@ double integral_opencl_overlap(const int N) {
     err = clEnqueueReadBuffer(queue, buf_psum, CL_FALSE, 0, sizeof(double) * num_groups, psum, 1, &kernel_event, &read_event);
     CHECK_ERROR(err);
 
-    // 모든 이벤트 완료 대기
+    // 모든 이벤트 완료 대기 cpu 에서 기다리는거임 ㅇㅇ 
     clWaitForEvents(1, &read_event);
 
     // 합치기 
